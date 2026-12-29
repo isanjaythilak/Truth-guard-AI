@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-assisted fake news and suspicious claim detector">
+    <meta name="theme-color" content="#10182a">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <title>TruthGuard AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <a class="brand" href="/" aria-label="TruthGuard AI home">
+                <span class="brand-mark">TG</span>
+                <span>TruthGuard</span>
+            </a>
+
+            <p class="nav-label">Analysis modules</p>
+            <nav class="module-nav" aria-label="News modules">
+                <button type="button" class="module-button" data-category="News"><span>▦</span> News</button>
+                <button type="button" class="module-button" data-category="Deepfake"><span>▣</span> Deepfake</button>
+                <button type="button" class="module-button" data-category="Election"><span>▤</span> Election</button>
+                <button type="button" class="module-button" data-category="Climate"><span>◉</span> Climate</button>
+                <button type="button" class="module-button active" data-category="Viral"><span>♧</span> Viral</button>
+                <button type="button" class="module-button" data-category="Mental Health"><span>♡</span> Mental Health</button>
+            </nav>
+        </div>
+
+        <div class="sidebar-info">
+            <strong>About TruthGuard AI</strong>
+            <p>Multi-modal misinformation detection using:</p>
+            <ul>
+                <li>Language pattern analysis</li>
+                <li>Suspicious claim signals</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-shell">
+        <header class="topbar">
+            <div class="title-lockup">
+                <span class="shield">●</span>
+                <div>
+                    <h1>TruthGuard AI</h1>
+                    <p>Multi-Modal Misinformation Intelligence Platform</p>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button class="module-badge" id="moduleBadge" type="button">Module: Viral</button>
+                <a class="download-button" href="/download">Download App</a>
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <article class="panel analyzer-panel">
+                <div class="panel-heading">
+                    <h2>▧ Enter Content to Analyze</h2>
+                    <button class="text-button" id="sampleButton" type="button">Use sample</button>
+                </div>
+                <label for="newsText">Paste viral content here:</label>
+                <textarea id="newsText" maxlength="10000"
+                    rows="9">Drinking lemon juice mixed with sea salt can cure cancer in 3 days. Doctors don't want you to know this. Hospitals make money from sick people. This miracle cure has been suppressed for 50 years. Try it before Big Pharma shuts us down!</textarea>
+                <div class="input-meta">
+                    <span id="characterCount">0 / 10,000 characters</span>
+                    <button class="clear-button" id="clearButton" type="button">Clear</button>
+                </div>
+                <p class="error-message" id="errorMessage" role="alert"></p>
+            </article>
+
+            <aside class="panel settings-panel">
+                <h2>▥ Analysis Settings</h2>
+                <label class="toggle-row">
+                    <input type="checkbox" checked id="allModels">
+                    <span>Use all models</span>
+                </label>
+                <div class="range-group">
+                    <div class="range-label"><label for="temperature">Temperature (creativity)</label><output id="temperatureValue">0.00</output></div>
+                    <input type="range" id="temperature" min="0" max="100" value="0">
+                </div>
+                <div class="range-group">
+                    <div class="range-label"><label for="maxTokens">Max tokens</label><output id="tokenValue">512</output></div>
+                    <input type="range" id="maxTokens" min="128" max="2048" step="128" value="512">
+                </div>
+            </aside>
+
+            <button class="analyze-button" id="analyseButton" type="button">
+                <span id="buttonText">⌕ Analyze Content</span>
+            </button>
+        </section>
+
+        <section class="result-and-log">
+            <article class="panel log-panel">
+                <div class="log-heading">
+                    <h2>▤ Real-time Analysis Log</h2>
+                    <button class="view-button" id="clearHistoryButton" type="button">Clear History</button>
+                </div>
+                <div class="log-list" id="historyList">
+                    <p class="empty-log">Waiting for analysis...</p>
+                </div>
+            </article>
+
+            <article class="panel live-result" id="liveResult" aria-live="polite">
+                <p class="panel-kicker">Latest result</p>
+                <div id="emptyResult">
+                    <div class="result-orb">?</div>
+                    <h2>Ready to analyze</h2>
+                </div>
+                <div id="resultContent" hidden>
+                    <div class="prediction-row">
+                        <span class="status-dot" id="statusDot"></span>
+                        <h2 id="predictionLabel"></h2>
+                    </div>
+                    <div class="confidence-label"><span>Confidence</span><strong id="confidenceValue"></strong></div>
+                    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                    <p id="explanationText"></p>
+                    <div class="term-list" id="termList"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="news-section">
+            <div class="news-heading">
+                <div>
+                    <p class="panel-kicker">Live sources</p>
+                    <h2>Real-time News & Articles</h2>
+                </div>
+                <button class="refresh-button" id="refreshNews" type="button">↻ Refresh</button>
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <p class="empty-log">Loading live articles...</p>
+            </div>
+        </section>
+
+        <p class="disclaimer"><strong>Disclaimer:</strong> AI predictions are not proof of truth or falsity. Verify important claims with trusted, independent sources.</p>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
